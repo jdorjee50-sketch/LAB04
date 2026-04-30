@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Druk Digital — Creative Studio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+
+    :root {
+      --clr-bg:       #0c0c0e;
+      --clr-surface:  #16161a;
+      --clr-border:   #2a2a30;
+      --clr-accent:   #e8c47a;
+      --clr-accent2:  #c45c3a;
+      --clr-text:     #f0ece4;
+      --clr-muted:    #7d7a72;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --radius:  8px;
+      --trans:   0.3s ease;
+      --max-w:   1200px;
+      --px:      clamp(1rem, 5vw, 3rem);
+    }
+
+ 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--clr-bg);
+      color: var(--clr-text);
+      line-height: 1.65;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+    ul  { list-style: none; }
+
+
+    .container {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--px);
+    }
+
+    .accent { color: var(--clr-accent); }
+
+   
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12, 12, 14, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 1.1rem;
+    }
+
+    /* NAV — left */
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      order: 1;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--clr-muted);
+      transition: color var(--trans);
+    }
+
+    .nav-links a:hover { color: var(--clr-accent); }
+
+    /* LOGO — right */
+    .logo {
+      order: 2;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--clr-text);
+    }
+
+    .logo span { color: var(--clr-accent); }
+
+    /* Hamburger — hidden on desktop, visible on mobile */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      order: 3;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--clr-text);
+      border-radius: 2px;
+      transition: var(--trans);
+    }
+
+    
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+
+      background-image:
+        linear-gradient(to right, rgba(12,12,14,0.93) 45%, rgba(12,12,14,0.45) 100%),
+        url('https://www.festivalsherpa.com/wp-content/uploads/2016/06/Bhutan-fest-by-www.idealtravelcreations.com_.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Decorative grid lines overlaid on hero */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--clr-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--clr-border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.35;
+    }
+
+    /* Soft golden radial glow — decorative top-right element */
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(232,196,122,0.15) 0%, transparent 70%);
+      top: -200px;
+      right: -200px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      border: 1px solid var(--clr-accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--clr-accent);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--clr-muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* CTA Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--trans);
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--clr-accent);
+      color: #0c0c0e;
+    }
+
+    .btn-primary:hover {
+      background: #f0d08a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232,196,122,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--clr-text);
+      border: 1px solid var(--clr-border);
+      margin-left: 1rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--clr-accent);
+      color: var(--clr-accent);
+    }
+
+    /* Animated scroll indicator at bottom centre of hero */
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--clr-muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--clr-muted), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.2); }
+    }
+
+   
+    section { padding-block: clamp(4rem, 10vw, 7rem); }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--clr-muted);
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin-bottom: 3rem;
+    }
+
+  
+    .about {
+      border-top: 1px solid var(--clr-border);
+      border-bottom: 1px solid var(--clr-border);
+      background: var(--clr-surface);
+    }
+
+    /* Two-column grid: image left, text right */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    /* Wrapper for image + floating badge (badge uses absolute positioning) */
+    .about-image-wrap {
+      position: relative;
+    }
+
+  
+    .about-image-wrap img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid var(--clr-border);
+      display: block;
+    }
+
+    /* Gold badge floating over bottom-right corner of the image */
+    .about-badge {
+      position: absolute;
+      bottom: -1.2rem;
+      right: -1.2rem;
+      background: var(--clr-accent);
+      color: #0c0c0e;
+      padding: 1rem 1.4rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.85rem;
+      line-height: 1.3;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .about-badge strong { font-size: 2rem; display: block; }
+
+    .about-text p { color: var(--clr-muted); margin-bottom: 1rem; }
+
+    /* Stats strip below body text */
+    .stats-row {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--clr-border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--clr-accent);
+    }
+
+    .stat-item span { font-size: 0.85rem; color: var(--clr-muted); }
+
+   
+    .services { background: var(--clr-bg); }
+
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    /* Each card grows equally; wraps below 280px */
+    .card {
+      flex: 1 1 280px;
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: var(--trans);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated gold top-border that slides in on hover */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--clr-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--trans);
+    }
+
+    .card:hover { transform: translateY(-4px); border-color: var(--clr-accent); }
+    .card:hover::before { transform: scaleX(1); }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(232,196,122,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.3rem;
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p { color: var(--clr-muted); font-size: 0.9rem; }
+
+   
+
+    .work { background: var(--clr-surface); }
+
+    /* 3-column desktop grid */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .work-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;      /* clips image to card corners */
+      aspect-ratio: 4/3;
+      background: var(--clr-bg);
+      border: 1px solid var(--clr-border);
+      cursor: pointer;
+    }
+
+    /* First card spans 2 columns and uses widescreen ratio */
+    .work-item:first-child { grid-column: span 2; aspect-ratio: 16/9; }
+
+  
+    .work-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Overlay that fades in on hover, revealing project details */
+    .work-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(12,12,14,0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity var(--trans);
+    }
+
+    .work-item:hover .work-overlay { opacity: 1; }
+
+    .work-overlay h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+    }
+
+    .work-overlay span {
+      font-size: 0.8rem;
+      color: var(--clr-accent);
+      letter-spacing: 0.1em;
+    }
+
+    /* Small project number in top-left corner of each card */
+    .work-num {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      font-size: 0.7rem;
+      color: var(--clr-muted);
+      letter-spacing: 0.1em;
+      z-index: 1;
+    }
+
+   
+    .testimonial { background: var(--clr-bg); text-align: center; }
+
+    .testimonial blockquote {
+      max-width: 680px;
+      margin-inline: auto;
+    }
+
+    .testimonial blockquote p {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2.5vw, 1.9rem);
+      font-style: italic;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial cite {
+      font-size: 0.85rem;
+      color: var(--clr-muted);
+      font-style: normal;
+    }
+
+    .testimonial cite strong { color: var(--clr-accent); }
+
+
+    footer {
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+      padding-block: 3rem 2rem;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--clr-border);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand p {
+      color: var(--clr-muted);
+      font-size: 0.9rem;
+      max-width: 280px;
+      margin-top: 0.75rem;
+    }
+
+    .footer-nav h5 {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clr-muted);
+      margin-bottom: 1rem;
+    }
+
+    .footer-nav ul { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .footer-nav a {
+      font-size: 0.9rem;
+      color: var(--clr-text);
+      transition: color var(--trans);
+    }
+
+    .footer-nav a:hover { color: var(--clr-accent); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--clr-muted);
+    }
+
+    .footer-socials { display: flex; gap: 1rem; }
+
+    .footer-socials a {
+      color: var(--clr-muted);
+      font-size: 0.8rem;
+      transition: color var(--trans);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-socials a:hover { color: var(--clr-accent); }
+
+   
+    /* ---- Tablet: max-width 768px ---- */
+    @media (max-width: 768px) {
+
+      /* Collapse nav into hamburger dropdown */
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--clr-surface);
+        flex-direction: column;
+        padding: 1.5rem var(--px);
+        gap: 1.2rem;
+        border-bottom: 1px solid var(--clr-border);
+      }
+
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .header-inner { position: relative; }
+
+      /* About: stack image above text */
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-badge { right: 0; bottom: -1rem; }
+
+      /* Work: 2-column, first item still spans both */
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .work-item:first-child { grid-column: span 2; }
+
+      /* Footer columns: allow wrapping */
+      .footer-top { flex-wrap: wrap; }
+    }
+
+    /* ---- Mobile: max-width 480px ---- */
+    @media (max-width: 480px) {
+
+      /* Service cards: full-width stacked */
+      .card { flex: 1 1 100%; }
+
+      /* Work: single column */
+      .work-grid { grid-template-columns: 1fr; }
+      .work-item:first-child { grid-column: span 1; aspect-ratio: 4/3; }
+
+      /* Stats: wrap if needed */
+      .stats-row { flex-wrap: wrap; gap: 1.2rem; }
+
+      /* Footer: stack copyright and socials */
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+
+      /* Hero buttons: stack vertically */
+      .hero-btns { display: flex; flex-direction: column; gap: 1rem; }
+      .btn-outline { margin-left: 0; }
+
+      .hero { min-height: 85vh; }
+    }
+
+    /* ---- Large screen: min-width 1200px ---- */
+    @media (min-width: 1200px) {
+      /* Keep all 4 service cards in one unwrapped row */
+      .cards-grid { flex-wrap: nowrap; }
+    }
+
+  </style>
+</head>
+<body>
+
+
+  <header>
+    <div class="container header-inner">
+
+      <!-- Navigation — LEFT -->
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Logo — RIGHT -->
+      <a href="#" class="logo">Druk<span>.</span>Digital</a>
+
+      <!-- Hamburger toggle — mobile only -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </header>
+
+
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Creative Studio &amp; Digital Agency</span>
+
+        <h1>
+          We craft<br>
+          <em>experiences</em><br>
+          that endure.
+        </h1>
+
+        <p>
+          Strategy, design and development for brands that refuse to blend in.
+          Based in Bhutan, building for the world.
+        </p>
+
+        <div class="hero-btns">
+          <a href="#work" class="btn btn-primary">View Our Work →</a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+
+
+  <section class="about" id="about">
+    <div class="container about-grid">
+
+      <div class="about-image-wrap">
+
+     
+        <img
+          src="anushka-singh-YXakGFzhm78-unsplash.jpg"
+          alt="Our studio workspace"
+        />
+
+        
+        <div class="about-badge">
+          <strong>8+</strong>
+          Years of<br>Excellence
+        </div>
+      </div>
+
+     
+      <div class="about-text">
+        <p class="section-label">About Us</p>
+        <h2 class="section-title">Rooted in culture,<br>driven by craft.</h2>
+
+        <p>
+          Druk Digital was founded with a singular belief: that great digital work
+          is born from understanding people — their culture, their ambitions, and
+          the stories they want to tell.
+        </p>
+        <p>
+          We partner with founders, enterprises, and institutions to deliver websites,
+          brand identities, and digital products that are both beautiful and functional.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <strong>120+</strong>
+            <span>Projects completed</span>
+          </div>
+          <div class="stat-item">
+            <strong>40+</strong>
+            <span>Happy clients</span>
+          </div>
+          <div class="stat-item">
+            <strong>3</strong>
+            <span>Industry awards</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       SERVICES — Flexbox card layout
+       4 cards, each flex: 1 1 280px — wraps responsively
+  ==================================================== -->
+  <section class="services" id="services">
+    <div class="container">
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-sub">
+        Every engagement is different. Here's how we typically add value.
+      </p>
+
+      <div class="cards-grid">
+
+        <div class="card">
+          <div class="card-icon"></div>
+          <h3>Brand Identity</h3>
+          <p>Logo design, visual systems, and brand guidelines that ensure consistency across every touchpoint.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"></div>
+          <h3>Web Development</h3>
+          <p>Responsive, performant websites built with clean code. From landing pages to full CMS integrations.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"></div>
+          <h3>UI / UX Design</h3>
+          <p>Research-backed interface design that balances aesthetic appeal with intuitive usability.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"></div>
+          <h3>Digital Strategy</h3>
+          <p>Audits, roadmaps and growth frameworks that align your digital presence with business goals.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="work" id="work">
+    <div class="container">
+      <p class="section-label">Selected Projects</p>
+      <h2 class="section-title">Our Work</h2>
+      <p class="section-sub">A snapshot of recent projects across different industries.</p>
+
+      <div class="work-grid">
+
+        <!-- Card 01 — featured, spans 2 columns on desktop -->
+        <div class="work-item">
+          <img
+            class="work-thumb"
+            src="vineet-singh-MN6NOTit4BE-unsplash.jpg"
+            alt="Paro Valley Retreat — brand and web project"
+          />
+          <span class="work-num">01</span>
+          <div class="work-overlay">
+            <span>Brand &amp; Web</span>
+            <h4>Paro Valley Retreat</h4>
+          </div>
+        </div>
+
+        <!-- Card 02 -->
+        <div class="work-item">
+          <img
+            class="work-thumb"
+            src="UX Boga's FinTech Dashboard Design.jpg"
+            alt="FinTech Dashboard UI design project"
+          />
+          <span class="work-num">02</span>
+          <div class="work-overlay">
+            <span>UI Design</span>
+            <h4>FinTech Dashboard</h4>
+          </div>
+        </div>
+
+        <!-- Card 03 -->
+        <div class="work-item">
+          <img
+            class="work-thumb"
+            src="Harnessing the Power of Digital_ Textile Companies Embrace Fashiontech Solutions.jpg"
+            alt="Textile Collective e-commerce project"
+          />
+          <span class="work-num">03</span>
+          <div class="work-overlay">
+            <span>E-commerce</span>
+            <h4>Textile Collective</h4>
+          </div>
+        </div>
+
+        <!-- Card 04 -->
+        <div class="work-item">
+          <img
+            class="work-thumb"
+            src="Travel Agency Landing Page UI Design – Triplio.jpg"
+            alt="Tourism Portal web application project"
+          />
+          <span class="work-num">04</span>
+          <div class="work-overlay">
+            <span>Web App</span>
+            <h4>Tourism Portal</h4>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="testimonial">
+    <div class="container">
+      <blockquote>
+        <p>
+          "Working with Druk Digital transformed not just our website, but the way
+          we communicate our mission to the world. The quality of thought behind
+          every decision was remarkable."
+        </p>
+        <cite>— <strong>Yeshey Ngedup Dorji</strong>, Director of Operations, Bhutan Tourism Council</cite>
+      </blockquote>
+    </div>
+  </section>
+
+
+
+  <footer id="contact">
+    <div class="container">
+
+      <div class="footer-top">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <div class="logo">Druk<span>.</span>Digital</div>
+          <p>A creative studio building purposeful digital products from the heart of Bhutan.</p>
+        </div>
+
+        <!-- Company links -->
+        <nav class="footer-nav">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </nav>
+
+        <!-- Services links -->
+        <nav class="footer-nav">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#">Brand Identity</a></li>
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">UI / UX Design</a></li>
+            <li><a href="#">Strategy</a></li>
+          </ul>
+        </nav>
+
+        <!-- Contact details -->
+        <nav class="footer-nav">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="mailto:DrukDigital@gmail.com">DrukDigital@gmail.com</a></li>
+            <li><a href="#">+975 17803646</a></li>
+            <li><a href="#">Thimphu, Bhutan</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <!-- Copyright bar -->
+      <div class="footer-bottom">
+        <p>© 2025 Druk Digital. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Behance</a>
+          <a href="#">GitHub</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+ 
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Close nav when a link is tapped (better mobile UX)
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+  </script>
+
+</body>
+</html>
